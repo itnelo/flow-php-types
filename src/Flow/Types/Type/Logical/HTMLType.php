@@ -20,7 +20,7 @@ use const LIBXML_NOERROR;
  */
 final readonly class HTMLType implements Type
 {
-    public const string HTML_ALIKE_REGEX = <<<'REGXP'
+    public const HTML_ALIKE_REGEX = <<<'REGXP'
         @^
             <!DOCTYPE\s+html[^>]*>\s*      # must start with <!DOCTYPE html ...>
             <html[^>]*>\s*                 # opening <html>

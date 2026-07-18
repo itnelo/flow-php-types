@@ -72,7 +72,10 @@ final readonly class Json implements JsonSerializable, Stringable
             return false;
         }
 
-        return json_validate($value);
+        // PHP 8.2 polyfill for json_validate() (PHP 8.3+)
+        json_decode($value);
+
+        return json_last_error() === JSON_ERROR_NONE;
     }
 
     public function __toString(): string
